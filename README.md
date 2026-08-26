@@ -236,7 +236,7 @@ npm test
 
 ## 9. Technical Walkthrough
 
-[Watch the technical walkthrough](YOUR_VIDEO_LINK)
+[Watch the technical walkthrough](https://www.loom.com/share/7a92f06fb040481b93d609f385fba6ce)
 
 ---
 
