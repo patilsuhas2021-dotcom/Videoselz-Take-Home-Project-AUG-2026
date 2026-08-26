@@ -1,0 +1,155 @@
+.tableWrapper {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.th {
+  background-color: rgba(30, 41, 59, 0.95);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.775rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.thRight, .tdRight {
+  text-align: right;
+}
+
+.row {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-fast);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.td {
+  padding: 1.125rem 1.25rem;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+/* Video Column */
+.videoCell {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 240px;
+}
+
+.videoIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.videoDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.videoTitle {
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.videoLink {
+  font-size: 0.775rem;
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Product Column */
+.productCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 180px;
+}
+
+.productName {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.productPrice {
+  font-size: 0.8rem;
+  color: var(--accent-success);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* Metrics */
+.metricValue {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Conversion Rate Badge */
+.conversionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.825rem;
+  letter-spacing: -0.01em;
+}
+
+.conversionHigh {
+  background-color: var(--accent-success-subtle);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.conversionMid {
+  background-color: var(--accent-warning-subtle);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.conversionZero {
+  background-color: rgba(100, 116, 139, 0.15);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}

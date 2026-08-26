@@ -1,0 +1,47 @@
+.appContainer {
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .appContainer {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+.mainContent {
+  max-width: var(--max-width-content);
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.footer {
+  max-width: var(--max-width-content);
+  width: 100%;
+  margin: 3rem auto 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 0.825rem;
+}
+
+@media (min-width: 640px) {
+  .footer {
+    flex-direction: row;
+  }
+}
+
+.footerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+}
