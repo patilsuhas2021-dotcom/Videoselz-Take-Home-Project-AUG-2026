@@ -27,7 +27,7 @@ Shoppable videos allow e-commerce merchants to showcase products interactively w
 * **Runtime**: Node.js (`v20+` / `v24+`)
 * **Framework**: Express.js
 * **Database Driver**: Node.js Native SQLite (`node:sqlite` `DatabaseSync`)
-* **Testing**: Node Test Runner & Supertest
+* **Testing**: Node Test Runner (`node:test`) with Supertest HTTP assertions
 
 ### Database
 * **Engine**: SQLite
@@ -212,7 +212,7 @@ Open your browser and navigate to `http://localhost:3000`.
 
 ## 7. Testing
 
-### Run Backend Tests (Supertest + Node Test Runner)
+### Run Backend Tests (Node Test Runner with Supertest)
 ```bash
 cd server
 npm test
