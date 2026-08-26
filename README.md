@@ -242,5 +242,5 @@ npm test
 
 ## 10. Other Public Repositories
 
-* [GitHub Profile / Selected Open Source Work](YOUR_GITHUB_LINK)
+*(https://github.com/patilsuhas2021-dotcom)
 * [Featured Full-Stack Projects](YOUR_PROJECT_LINKS)
