@@ -243,4 +243,4 @@ npm test
 ## 10. Other Public Repositories
 
 *(https://github.com/patilsuhas2021-dotcom)
-* [Featured Full-Stack Projects](YOUR_PROJECT_LINKS)
+*(https://github.com/patilsuhas2021-dotcom/Videoselz-Take-Home-Project-AUG-2026)
