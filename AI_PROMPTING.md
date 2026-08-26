@@ -167,3 +167,125 @@ Do not proceed to Phase 3 yet.
 - Built a realistic seed dataset with 6 products, 8 shoppable videos, and 45+ engagement events across diverse realistic conversion funnels, ensuring at least one video has exactly zero events.
 - Created `migrate.js` and `seed.js` executable via npm scripts `npm run db:migrate` and `npm run db:seed`.
 - Verified table creations, foreign key enforcement, indexes, and zero-event video via automated database verification script.
+
+---
+
+## Entry 3: Phase 3 — POST /api/events Implementation & Testing
+
+**Tool Used:**  
+Gemini 3.7 Flash
+
+**Context/Task:**  
+Implementing and testing the `POST /api/events` endpoint with layered architecture (`Routes -> Controllers -> Services -> Database`), request validation, foreign-key existence checking, and automated + manual test suites.
+
+**Exact Prompt Used:**  
+```text
+Phase 2 is approved.
+
+Proceed to Phase 3 — POST /api/events Implementation & Testing.
+
+Do NOT proceed to Phase 4 after completing this phase.
+
+## Objective
+
+Implement and fully test:
+
+POST /api/events
+
+This endpoint must ingest a new engagement event and store it in the SQLite database.
+
+---
+
+# 1. API Contract
+
+Endpoint:
+POST /api/events
+
+Request body:
+{
+"videoId": 1,
+"eventType": "view"
+}
+
+Valid event types:
+* view
+* click
+* add_to_cart
+
+---
+
+# 2. Validation Requirements
+
+The endpoint must validate:
+
+### videoId
+* Must be provided.
+* Must be a valid number/integer.
+* Must reference an existing video.
+
+### eventType
+* Must be provided.
+* Must be one of:
+  * view
+  * click
+  * add_to_cart
+
+Reject invalid event types.
+Do not rely only on the database CHECK constraint.
+Application-level validation should provide a clear API error response.
+
+---
+
+# 3. Expected HTTP Responses
+
+### Successful request
+Return: HTTP 201 Created with JSON response
+
+### Invalid request
+Return: HTTP 400 Bad Request
+
+### Video does not exist
+Return: HTTP 404 Not Found
+
+### Server/database error
+Return: HTTP 500 Internal Server Error
+
+---
+
+# 4. Architecture
+Follow the Phase 1 architecture:
+Routes -> Controller -> Service -> Database
+
+---
+
+# 7. Testing
+Create backend tests using the testing framework already selected in Phase 1.
+Test at least Tests 1 through 8.
+
+---
+
+# 10. Manual Testing
+In addition to automated tests, manually test the endpoint using curl/API client.
+
+---
+
+# 11. AI_PROMPTING.md
+Update AI_PROMPTING.md with this exact interaction.
+
+---
+
+# 12. Git
+After all Phase 3 tests pass, create this commit:
+feat: implement engagement events API
+```
+
+**Outcome & Adjustments:**  
+- Built layered architecture:
+  - `server/src/middleware/validator.js`: Validates input types, integer constraints, and `['view', 'click', 'add_to_cart']` whitelist.
+  - `server/src/services/eventService.js`: Checks video existence in SQLite using parameterized queries, inserts event with timestamp, and returns formatted record.
+  - `server/src/controllers/eventController.js`: Handles HTTP status codes (`201`, `400`, `404`, `500`) and delegates errors to centralized error handler.
+  - `server/src/middleware/errorHandler.js`: Sanitizes error responses, hiding internal stack traces from clients.
+  - `server/src/routes/eventRoutes.js` and `server/src/app.js`: Clean REST routing with CORS and JSON middleware.
+- Configured Node test runner with Supertest in `server/tests/events.test.js`, passing all 9 unit and integration tests.
+- Executed manual HTTP requests against running server verifying 201 responses, 400 validation failures, and 404 nonexistent video handling.
+
