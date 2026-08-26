@@ -230,7 +230,7 @@ npm test
 
 ## 8. YouTube Pitch
 
-[Watch my 30-second pitch](YOUR_YOUTUBE_LINK)
+[Watch my 30-second pitch](https://youtu.be/wQEr3mxfKLw)
 
 ---
 
