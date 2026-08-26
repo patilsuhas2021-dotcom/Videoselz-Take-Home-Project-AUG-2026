@@ -26,14 +26,21 @@ function getDatabase(dbPath = process.env.DB_PATH || DEFAULT_DB_PATH) {
 // Default singleton instance for standard app operations
 let defaultDb = null;
 
-function getDbInstance() {
-  if (!defaultDb) {
-    defaultDb = getDatabase();
+function getDbInstance(dbPath = process.env.DB_PATH || DEFAULT_DB_PATH) {
+  if (!defaultDb || (dbPath && defaultDb.path !== dbPath)) {
+    defaultDb = getDatabase(dbPath);
+    defaultDb.path = dbPath;
   }
   return defaultDb;
 }
 
+function resetDbInstance() {
+  defaultDb = null;
+}
+
 module.exports = {
   getDatabase,
-  getDbInstance
+  getDbInstance,
+  resetDbInstance
 };
+

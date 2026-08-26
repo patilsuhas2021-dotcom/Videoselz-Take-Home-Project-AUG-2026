@@ -49,7 +49,38 @@ function validateCreateEvent(req, res, next) {
   next();
 }
 
+/**
+ * Middleware to validate GET /api/analytics/videos query parameters
+ */
+function validateAnalyticsQuery(req, res, next) {
+  const { page = '1', limit = '10' } = req.query;
+
+  // Validate page
+  const parsedPage = Number(page);
+  if (!Number.isInteger(parsedPage) || parsedPage < 1 || isNaN(parsedPage)) {
+    return next(new AppError('Query parameter "page" must be a positive integer >= 1.', 400));
+  }
+
+  // Validate limit
+  const parsedLimit = Number(limit);
+  if (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 100 || isNaN(parsedLimit)) {
+    return next(
+      new AppError('Query parameter "limit" must be a positive integer between 1 and 100.', 400)
+    );
+  }
+
+  req.validatedPagination = {
+    page: parsedPage,
+    limit: parsedLimit,
+    offset: (parsedPage - 1) * parsedLimit
+  };
+
+  next();
+}
+
 module.exports = {
   validateCreateEvent,
+  validateAnalyticsQuery,
   VALID_EVENT_TYPES
 };
+

@@ -289,3 +289,98 @@ feat: implement engagement events API
 - Configured Node test runner with Supertest in `server/tests/events.test.js`, passing all 9 unit and integration tests.
 - Executed manual HTTP requests against running server verifying 201 responses, 400 validation failures, and 404 nonexistent video handling.
 
+---
+
+## Entry 4: Phase 4 — GET /api/analytics/videos Implementation & Testing
+
+**Tool Used:**  
+Gemini 3.7 Flash
+
+**Context/Task:**  
+Implementing the analytics aggregation API endpoint `GET /api/analytics/videos` with SQL conditional aggregations, `LEFT JOIN` for zero-event videos, product joins, query pagination validation, and comprehensive automated + manual testing.
+
+**Exact Prompt Used:**  
+```text
+Phase 3 is approved.
+
+Proceed to Phase 4 — GET /api/analytics/videos Implementation & Testing.
+
+Do NOT proceed to Phase 5 after completing this phase.
+
+The goal is to implement the analytics aggregation API exactly according to the Videoselz assignment.
+
+==================================================
+1. ENDPOINT
+==================================================
+Implement:
+GET /api/analytics/videos
+Support basic pagination:
+GET /api/analytics/videos?page=1&limit=10
+The endpoint must return videos with aggregated:
+- total views
+- total clicks
+- total add_to_cart conversions
+The response must also include pagination metadata.
+
+==================================================
+2. REQUIRED DATA
+==================================================
+Each returned video should contain:
+- video id
+- video title
+- video URL
+- product name
+- views
+- clicks
+- add_to_cart
+
+==================================================
+3. SQL AGGREGATION
+==================================================
+Use SQL conditional aggregation:
+SUM(CASE WHEN event_type = 'view' THEN 1 ELSE 0 END)
+and equivalent expressions for click and add_to_cart.
+
+==================================================
+4. CRITICAL REQUIREMENT — LEFT JOIN
+==================================================
+Use a LEFT JOIN between videos and engagement_events.
+Videos with ZERO engagement events must appear with views=0, clicks=0, add_to_cart=0.
+Use COALESCE to prevent NULL values.
+
+==================================================
+6. PAGINATION & 7. TOTAL COUNT
+==================================================
+Validate page >= 1, limit between 1 and 100.
+Return pagination metadata: page, limit, total, totalPages.
+
+==================================================
+8. CONVERSION RATE
+==================================================
+DO NOT calculate conversion rate in the backend.
+
+==================================================
+13. AUTOMATED TESTS & 16. MANUAL API TESTING
+==================================================
+Test Tests 1 through 12, and test live server endpoints.
+
+==================================================
+17. AI_PROMPTING.md & 18. GIT
+==================================================
+Update AI_PROMPTING.md and commit:
+feat: implement video analytics API
+```
+
+**Outcome & Adjustments:**  
+- Created `server/src/services/analyticsService.js` implementing single-pass SQL conditional aggregation query:
+  - `INNER JOIN products` to fetch product names and prices without duplication.
+  - `LEFT JOIN engagement_events` to preserve videos with zero events (Video ID 8).
+  - `COALESCE(SUM(CASE WHEN event_type = ... THEN 1 ELSE 0 END), 0)` ensuring zero integer metrics rather than NULLs.
+  - Parameterized `LIMIT ? OFFSET ?` query preventing SQL injection.
+  - Separate `SELECT COUNT(*) AS total FROM videos;` for exact pagination metadata calculation.
+- Extended `server/src/middleware/validator.js` with `validateAnalyticsQuery` validating `page >= 1` and `1 <= limit <= 100`.
+- Built `server/src/controllers/analyticsController.js` and mounted `server/src/routes/analyticsRoutes.js`.
+- Configured sequential test execution (`--test-concurrency=1`) to eliminate inter-test database contention, passing all 22 automated tests.
+- Performed live manual testing against running server verifying default pagination, custom limits, offset calculations, zero-event baseline, and error rejections.
+
+
